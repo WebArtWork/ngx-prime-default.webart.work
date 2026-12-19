@@ -33,7 +33,7 @@
 		"@wawjs/ngx-form": "22.0.17",
 		"@wawjs/ngx-http": "22.0.17",
 		"@wawjs/ngx-map": "22.0.17",
-		"@wawjs/ngx-prime": "^22.0.7",
+		"@wawjs/ngx-prime": "^22.0.8",
 		"@wawjs/ngx-socket": "22.0.17",
 		"@wawjs/ngx-tinymce": "22.0.17",
 		"@wawjs/ngx-translate": "22.0.17",

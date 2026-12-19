@@ -1,8 +1,11 @@
-# Ngx BOS (Angular 22)
+# ngx-prime Default (Angular 22)
 
-Source workspace for the Ngx BOS CRM / business operating system, plus a small
-family of supporting Angular apps that live alongside it in the same workspace.
-It contains:
+A free, MIT-licensed admin template built on [`@wawjs/ngx-prime`](https://ngx-prime.webart.work) and
+`@wawjs/css-prime`, maintained by [Web Art Work](https://webart.work). Live demo: https://ngx-prime-default.webart.work.
+
+It started as a fork of the Ngx BOS business template, so the app under `src/` still uses BOS code
+(`@wawjs/ngx-bos`) for users, sign-in and CRUD. Aligning it with the App ITKP rules is planned.
+The workspace contains:
 
 - an **app template** under `src/` — a browser-only SPA built with standalone components, signals-first state, native control flow, and the WAW platform services (`@wawjs/*`). This is the actual product — everything else in this repo exists to support it.
 - the **`@wawjs/ngx-bos` package** under `projects/ngx-bos/` — reusable BOS contracts, services, guards, selectors, pages, and routes extracted from the app

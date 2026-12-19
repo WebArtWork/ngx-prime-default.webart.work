@@ -7,7 +7,7 @@
 	</p>
 
 	<div class="tasks__board">
-		<p-orderList [ngModel]="todo" header="To Do" dataKey="id" [dragdrop]="true">
+		<p-orderList [value]="todo" header="To Do" dataKey="id" [dragdrop]="true">
 			<ng-template let-task #item>
 				<div class="tasks__card">
 					<div class="tasks__card-title">{{ task.title }}</div>
@@ -16,7 +16,7 @@
 			</ng-template>
 		</p-orderList>
 
-		<p-orderList [ngModel]="inProgress" header="In Progress" dataKey="id" [dragdrop]="true">
+		<p-orderList [value]="inProgress" header="In Progress" dataKey="id" [dragdrop]="true">
 			<ng-template let-task #item>
 				<div class="tasks__card">
 					<div class="tasks__card-title">{{ task.title }}</div>
@@ -25,7 +25,7 @@
 			</ng-template>
 		</p-orderList>
 
-		<p-orderList [ngModel]="done" header="Done" dataKey="id" [dragdrop]="true">
+		<p-orderList [value]="done" header="Done" dataKey="id" [dragdrop]="true">
 			<ng-template let-task #item>
 				<div class="tasks__card">
 					<div class="tasks__card-title">{{ task.title }}</div>
