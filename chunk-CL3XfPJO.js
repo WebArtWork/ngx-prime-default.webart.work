@@ -1,0 +1,74 @@
+import{Aa as xm,Bt as A2,Ca as wB,Da as x2,Ea as wm,Fi as kH,Ht as AU,Ir as Xn,Kr as Zs,Lt as $o,Mi as jm,Oi as iT,Pt as $S,Qr as aS,Si as g,Sr as Uy,Tr as VS,Un as Om,Ur as ZT,Vr as Yt,Wn as P,Wt as Ae,Yn as QS,Zt as CB,_n as Hy,br as Um,cr as Sh,ct as F,da as tb,gi as fH,gn as Hu,hn as Hm,ii as bB,ja as y_,kr as Vw,li as ca,ln as Fm,lt as q,mi as da,mr as Tm,nr as Rr,or as SS,qi as nd,ti as av,un as Fu,ur as T,wi as hM,yi as fa,zi as lS}from"./main-LIKQR2UW.js";var me=`
+    
+    .p-scrollpanel-content-container {
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        z-index: 1;
+        float: left;
+    }
+
+    .p-scrollpanel-content {
+        height: calc(100% + calc(2 * dt('scrollpanel.bar.size')));
+        width: calc(100% + calc(2 * dt('scrollpanel.bar.size')));
+        padding-inline: 0 calc(2 * dt('scrollpanel.bar.size'));
+        padding-block: 0 calc(2 * dt('scrollpanel.bar.size'));
+        position: relative;
+        overflow: auto;
+        box-sizing: border-box;
+        scrollbar-width: none;
+    }
+
+    .p-scrollpanel-content::-webkit-scrollbar {
+        display: none;
+    }
+
+    .p-scrollpanel-bar {
+        position: relative;
+        border-radius: dt('scrollpanel.bar.border.radius');
+        z-index: 2;
+        cursor: pointer;
+        opacity: 0;
+        outline-color: transparent;
+        background: dt('scrollpanel.bar.background');
+        border: 0 none;
+        transition:
+            outline-color dt('scrollpanel.transition.duration'),
+            opacity dt('scrollpanel.transition.duration');
+    }
+
+    .p-scrollpanel-bar:focus-visible {
+        box-shadow: dt('scrollpanel.bar.focus.ring.shadow');
+        outline: dt('scrollpanel.barfocus.ring.width') dt('scrollpanel.bar.focus.ring.style') dt('scrollpanel.bar.focus.ring.color');
+        outline-offset: dt('scrollpanel.barfocus.ring.offset');
+    }
+
+    .p-scrollpanel-bar-y {
+        width: dt('scrollpanel.bar.size');
+        inset-block-start: 0;
+    }
+
+    .p-scrollpanel-bar-x {
+        height: dt('scrollpanel.bar.size');
+        inset-block-end: 0;
+    }
+
+    .p-scrollpanel-hidden {
+        visibility: hidden;
+    }
+
+    .p-scrollpanel:hover .p-scrollpanel-bar,
+    .p-scrollpanel:active .p-scrollpanel-bar {
+        opacity: 1;
+    }
+
+    .p-scrollpanel-grabbed {
+        user-select: none;
+    }
+
+
+    .p-scrollpanel {
+        display: block;
+    }
+`;var fe={root:`p-scrollpanel p-component`,contentContainer:`p-scrollpanel-content-container`,content:`p-scrollpanel-content`,barX:`p-scrollpanel-bar p-scrollpanel-bar-x`,barY:`p-scrollpanel-bar p-scrollpanel-bar-y`};var de=(()=>{class i extends Rr{name=`scrollpanel`;style=me;classes=fe;static ɵfac=(()=>{let e;return function(o){return(e||(e=Sh(i)))(o||i)}})();static ɵprov=P({token:i,factory:i.ɵfac})}return i})();var ue=new T(`SCROLLPANEL_INSTANCE`);var V=(()=>{class i extends AU{componentName=`ScrollPanel`;$pcScrollPanel=g(ue,{optional:!0,skipSelf:!0})??void 0;bindDirectiveInstance=g(q,{self:!0});onAfterViewChecked(){this.bindDirectiveInstance.setAttrs(this.ptms([`host`,`root`]))}styleClass=Yt();step=Yt(5,{transform:ZT});contentViewChild=CB(`content`);xBarViewChild=CB(`xBar`);yBarViewChild=CB(`yBar`);contentTemplate=bB(`content`,{descendants:!1});templates=wB(A2);_contentTemplate;scrollYRatio;scrollXRatio;timeoutFrame=e=>setTimeout(e,0);initialized=!1;lastPageY;lastPageX;isXBarClicked=!1;isYBarClicked=!1;lastScrollLeft=0;lastScrollTop=0;orientation=`vertical`;timer;contentId;windowResizeListener;contentScrollListener;mouseEnterListener;xBarMouseDownListener;yBarMouseDownListener;documentMouseMoveListener;documentMouseUpListener;_componentStyle=g(de);zone=g(Ae);onInit(){this.contentId=av(`pn_id_`)+`_content`}onAfterViewInit(){fH(this.platformId)&&this.zone.runOutsideAngular(()=>{this.moveBar(),this.moveBar=this.moveBar.bind(this),this.onXBarMouseDown=this.onXBarMouseDown.bind(this),this.onYBarMouseDown=this.onYBarMouseDown.bind(this),this.onDocumentMouseMove=this.onDocumentMouseMove.bind(this),this.onDocumentMouseUp=this.onDocumentMouseUp.bind(this),this.windowResizeListener=this.renderer.listen(window,`resize`,this.moveBar),this.contentScrollListener=this.renderer.listen(this.contentViewChild().nativeElement,`scroll`,this.moveBar),this.mouseEnterListener=this.renderer.listen(this.contentViewChild().nativeElement,`mouseenter`,this.moveBar),this.xBarMouseDownListener=this.renderer.listen(this.xBarViewChild().nativeElement,`mousedown`,this.onXBarMouseDown),this.yBarMouseDownListener=this.renderer.listen(this.yBarViewChild().nativeElement,`mousedown`,this.onYBarMouseDown),this.calculateContainerHeight(),this.initialized=!0})}onAfterContentInit(){this.templates().forEach(e=>{e.getType()===`content`?this._contentTemplate=e.template:this._contentTemplate=e.template})}calculateContainerHeight(){let e=this.el.nativeElement,t=this.contentViewChild().nativeElement,o=this.xBarViewChild().nativeElement,h=this.document.defaultView,c=h.getComputedStyle(e),f=h.getComputedStyle(o),r=kH(e)-parseInt(f.height,10);c[`max-height`]!=`none`&&r==0&&(t.offsetHeight+parseInt(f.height,10)>parseInt(c[`max-height`],10)?e.style.height=c[`max-height`]:e.style.height=t.offsetHeight+parseFloat(c.paddingTop)+parseFloat(c.paddingBottom)+parseFloat(c.borderTopWidth)+parseFloat(c.borderBottomWidth)+`px`)}moveBar(){let e=this.el.nativeElement,t=this.contentViewChild().nativeElement,o=this.xBarViewChild().nativeElement,h=t.scrollWidth,c=t.clientWidth,f=(e.clientHeight-o.clientHeight)*-1;this.scrollXRatio=c/h;let r=this.yBarViewChild().nativeElement,a=t.scrollHeight,n=t.clientHeight,s=(e.clientWidth-r.clientWidth)*-1;this.scrollYRatio=n/a,this.requestAnimationFrame(()=>{if(this.scrollXRatio>=1)o.setAttribute(`data-p-scrollpanel-hidden`,`true`),!this.$unstyled()&&Hy(o,`p-scrollpanel-hidden`);else{o.setAttribute(`data-p-scrollpanel-hidden`,`false`),!this.$unstyled()&&Uy(o,`p-scrollpanel-hidden`);let l=Math.max(this.scrollXRatio*100,10),T=Math.abs(t.scrollLeft*(100-l)/(h-c));o.style.cssText=`width:`+l+`%; inset-inline-start:`+T+`%;bottom:`+f+`px;`}if(this.scrollYRatio>=1)r.setAttribute(`data-p-scrollpanel-hidden`,`true`),!this.$unstyled()&&Hy(r,`p-scrollpanel-hidden`);else{r.setAttribute(`data-p-scrollpanel-hidden`,`false`),!this.$unstyled()&&Uy(r,`p-scrollpanel-hidden`);let l=Math.max(this.scrollYRatio*100,10),T=t.scrollTop*(100-l)/(a-n);r.style.cssText=`height:`+l+`%; top: calc(`+T+`% - `+o.clientHeight+`px); inset-inline-end:`+s+`px;`}}),this.cd.markForCheck()}onScroll(e){this.lastScrollLeft!==e.target.scrollLeft?(this.lastScrollLeft=e.target.scrollLeft,this.orientation=`horizontal`):this.lastScrollTop!==e.target.scrollTop&&(this.lastScrollTop=e.target.scrollTop,this.orientation=`vertical`),this.moveBar()}onKeyDown(e){if(this.orientation===`vertical`)switch(e.code){case`ArrowDown`:this.setTimer(`scrollTop`,this.step()),e.preventDefault();break;case`ArrowUp`:this.setTimer(`scrollTop`,this.step()*-1),e.preventDefault();break;case`ArrowLeft`:case`ArrowRight`:e.preventDefault()}else if(this.orientation===`horizontal`)switch(e.code){case`ArrowRight`:this.setTimer(`scrollLeft`,this.step()),e.preventDefault();break;case`ArrowLeft`:this.setTimer(`scrollLeft`,this.step()*-1),e.preventDefault();break;case`ArrowDown`:case`ArrowUp`:e.preventDefault()}}onKeyUp(){this.clearTimer()}repeat(e,t){let o=this.contentViewChild();o?.nativeElement&&(o.nativeElement[e]+=t),this.moveBar()}setTimer(e,t){this.clearTimer(),this.timer=setTimeout(()=>{this.repeat(e,t)},40)}clearTimer(){this.timer&&clearTimeout(this.timer)}bindDocumentMouseListeners(){this.documentMouseMoveListener||(this.documentMouseMoveListener=e=>{this.onDocumentMouseMove(e)},this.document.addEventListener(`mousemove`,this.documentMouseMoveListener)),this.documentMouseUpListener||(this.documentMouseUpListener=()=>{this.onDocumentMouseUp()},this.document.addEventListener(`mouseup`,this.documentMouseUpListener))}unbindDocumentMouseListeners(){this.documentMouseMoveListener&&(this.document.removeEventListener(`mousemove`,this.documentMouseMoveListener),this.documentMouseMoveListener=null),this.documentMouseUpListener&&(document.removeEventListener(`mouseup`,this.documentMouseUpListener),this.documentMouseUpListener=null)}onYBarMouseDown(e){this.isYBarClicked=!0;let t=this.yBarViewChild();t?.nativeElement?.focus(),this.lastPageY=e.pageY,t?.nativeElement?.setAttribute(`data-p-scrollpanel-grabbed`,`true`),!this.$unstyled()&&Hy(t.nativeElement,`p-scrollpanel-grabbed`),this.document.body.setAttribute(`data-p-scrollpanel-grabbed`,`true`),!this.$unstyled()&&Hy(this.document.body,`p-scrollpanel-grabbed`),this.bindDocumentMouseListeners(),e.preventDefault()}onXBarMouseDown(e){this.isXBarClicked=!0;let t=this.xBarViewChild();t?.nativeElement?.focus(),this.lastPageX=e.pageX,t?.nativeElement?.setAttribute(`data-p-scrollpanel-grabbed`,`false`),!this.$unstyled()&&Hy(t.nativeElement,`p-scrollpanel-grabbed`),this.document.body.setAttribute(`data-p-scrollpanel-grabbed`,`false`),!this.$unstyled()&&Hy(this.document.body,`p-scrollpanel-grabbed`),this.bindDocumentMouseListeners(),e.preventDefault()}onDocumentMouseMove(e){this.isXBarClicked?this.onMouseMoveForXBar(e):this.isYBarClicked?this.onMouseMoveForYBar(e):(this.onMouseMoveForXBar(e),this.onMouseMoveForYBar(e))}onMouseMoveForXBar(e){let t=e.pageX-this.lastPageX;this.lastPageX=e.pageX,this.requestAnimationFrame(()=>{this.contentViewChild().nativeElement.scrollLeft+=t/this.scrollXRatio})}onMouseMoveForYBar(e){let t=e.pageY-this.lastPageY;this.lastPageY=e.pageY,this.requestAnimationFrame(()=>{this.contentViewChild().nativeElement.scrollTop+=t/this.scrollYRatio})}scrollTop(e){let t=this.contentViewChild().nativeElement.scrollHeight-this.contentViewChild().nativeElement.clientHeight;e=e>t?t:e>0?e:0,this.contentViewChild().nativeElement.scrollTop=e}onFocus(e){this.xBarViewChild()?.nativeElement?.isSameNode(e.target)?this.orientation=`horizontal`:this.yBarViewChild()?.nativeElement?.isSameNode(e.target)&&(this.orientation=`vertical`)}onBlur(){this.orientation===`horizontal`&&(this.orientation=`vertical`)}onDocumentMouseUp(){let e=this.yBarViewChild();e?.nativeElement?.setAttribute(`data-p-scrollpanel-grabbed`,`false`),!this.$unstyled()&&Uy(e.nativeElement,`p-scrollpanel-grabbed`);let t=this.xBarViewChild();t?.nativeElement?.setAttribute(`data-p-scrollpanel-grabbed`,`false`),!this.$unstyled()&&Uy(t.nativeElement,`p-scrollpanel-grabbed`),this.document.body.setAttribute(`data-p-scrollpanel-grabbed`,`false`),!this.$unstyled()&&Uy(this.document.body,`p-scrollpanel-grabbed`),this.unbindDocumentMouseListeners(),this.isXBarClicked=!1,this.isYBarClicked=!1}requestAnimationFrame(e){(window.requestAnimationFrame||this.timeoutFrame)(e)}unbindListeners(){this.windowResizeListener&&(this.windowResizeListener(),this.windowResizeListener=null),this.contentScrollListener&&(this.contentScrollListener(),this.contentScrollListener=null),this.mouseEnterListener&&(this.mouseEnterListener(),this.mouseEnterListener=null),this.xBarMouseDownListener&&(this.xBarMouseDownListener(),this.xBarMouseDownListener=null),this.yBarMouseDownListener&&(this.yBarMouseDownListener(),this.yBarMouseDownListener=null)}onDestroy(){this.initialized&&this.unbindListeners()}refresh(){this.moveBar()}static ɵfac=(()=>{let e;return function(o){return(e||(e=Sh(i)))(o||i)}})();static ɵcmp=(function(){let e=[`content`],t=[`xBar`],o=[`yBar`],h=[`*`];function c(r,a){r&1&&fa(0)}function f(r,a){r&1&&Fm(0)}return ca({type:i,selectors:[[`p-scroll-panel`],[`p-scrollPanel`],[`p-scrollpanel`]],contentQueries:function(a,n,s){a&1&&Hm(s,n.contentTemplate,e,4)(s,n.templates,A2,4),a&2&&SS(2)},viewQuery:function(a,n){a&1&&Um(n.contentViewChild,e,5)(n.xBarViewChild,t,5)(n.yBarViewChild,o,5),a&2&&SS(3)},hostVars:2,hostBindings:function(a,n){a&2&&$S(n.cn(n.cx(`root`),n.styleClass()))},inputs:{styleClass:[1,`styleClass`],step:[1,`step`]},features:[Hu([de,{provide:ue,useExisting:i},{provide:hM,useExisting:i}]),Vw([q]),wm],ngContentSelectors:h,decls:9,vars:27,consts:[[`content`,``],[`xBar`,``],[`yBar`,``],[3,`pBind`],[3,`mouseenter`,`scroll`,`pBind`],[4,`ngTemplateOutlet`],[`tabindex`,`0`,`role`,`scrollbar`,3,`mousedown`,`keydown`,`keyup`,`focus`,`blur`,`pBind`],[`tabindex`,`0`,`role`,`scrollbar`,3,`mousedown`,`keydown`,`keyup`,`focus`,`pBind`]],template:function(a,n){a&1&&(da(),Zs(0,`div`,3)(1,`div`,4,0),jm(`mouseenter`,function(){return n.moveBar()})(`scroll`,function(l){return n.onScroll(l)}),aS(3,c,1,0),Tm(4,f,1,0,`ng-container`,5),Fu()(),Zs(5,`div`,6,1),jm(`mousedown`,function(l){return n.onXBarMouseDown(l)})(`keydown`,function(l){return n.onKeyDown(l)})(`keyup`,function(){return n.onKeyUp()})(`focus`,function(l){return n.onFocus(l)})(`blur`,function(){return n.onBlur()}),Fu(),Zs(7,`div`,7,2),jm(`mousedown`,function(l){return n.onYBarMouseDown(l)})(`keydown`,function(l){return n.onKeyDown(l)})(`keyup`,function(){return n.onKeyUp()})(`focus`,function(l){return n.onFocus(l)}),Fu()),a&2&&($S(n.cx(`contentContainer`)),Om(`pBind`,n.ptm(`contentContainer`)),tb(),$S(n.cx(`content`)),Om(`pBind`,n.ptm(`content`)),xm(`id`,n.contentId),tb(2),lS(!n.contentTemplate()&&!n._contentTemplate?3:-1),tb(),Om(`ngTemplateOutlet`,n.contentTemplate()||n._contentTemplate),tb(),$S(n.cx(`barX`)),Om(`pBind`,n.ptm(`barX`)),xm(`aria-orientation`,`horizontal`)(`aria-valuenow`,n.lastScrollLeft)(`aria-valuemin`,0)(`aria-valuemax`,100)(`aria-controls`,n.contentId)(`data-pc-group-section`,`bar`),tb(2),$S(n.cx(`barY`)),Om(`pBind`,n.ptm(`barY`)),xm(`aria-orientation`,`vertical`)(`aria-valuenow`,n.lastScrollTop)(`aria-valuemin`,0)(`aria-valuemax`,100)(`aria-controls`,n.contentId)(`data-pc-group-section`,`bar`))},dependencies:[nd,y_,x2,F,q],encapsulation:2})})()}return i})();var pe=(()=>{class i{static ɵfac=function(t){return new(t||i)};static ɵmod=$o({type:i});static ɵinj=Xn({imports:[V,x2,F,x2,F]})}return i})();var ve=()=>({width:`100%`,height:`10rem`});var $e=(()=>{class i{static{this.ɵfac=function(t){return new(t||i)}}static{this.ɵcmp=ca({type:i,selectors:[[`uk-scrollpanel-demo`]],decls:8,vars:3,consts:[[1,`demo-page__title`],[1,`demo-section`],[1,`demo-section__title`],[2,`padding`,`0.5rem`,`line-height`,`1.75`]],template:function(t,o){t&1&&(Zs(0,`h1`,0),QS(1,`ScrollPanel`),Fu(),Zs(2,`section`,1)(3,`h2`,2),QS(4,`Basic`),Fu(),Zs(5,`p-scrollPanel`)(6,`p`,3),QS(7,` Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod, nunc ut tincidunt fermentum, metus turpis fringilla justo, non pharetra nibh urna eu urna. Nullam ac risus vel arcu commodo facilisis. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Donec at eros ut lorem posuere posuere. Nulla facilisi. Sed nec dictum justo. Aenean eget massa pretium, egestas nunc ac, luctus lorem. `),Fu()()()),t&2&&(tb(5),VS(iT(2,ve)))},dependencies:[pe,V],encapsulation:2})}}return i})();export{$e as ScrollPanelDemo};
